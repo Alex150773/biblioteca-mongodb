@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:6.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  
+  app:
+    build: .
+    depends_on:
+      - mongo
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017
+    volumes:
+      - ./app:/app
+    stdin_open: true
+    tty: true
+    command: sleep infinity
+
+volumes:
+  mongo_data:
